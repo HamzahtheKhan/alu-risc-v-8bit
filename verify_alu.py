@@ -28,7 +28,6 @@ def signed(x):
 
 
 def expected(a, b, op):
-    """Work out the answer from arithmetic rules, not from the C bit tricks."""
     shift = b % 8
     full = {"ADD": a + b, "SUB": a - b, "AND": a & b, "OR": a | b, "XOR": a ^ b,
             "SLL": a * 2**shift, "SRL": a // 2**shift}[op]
