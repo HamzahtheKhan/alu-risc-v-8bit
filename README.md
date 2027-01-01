@@ -1,10 +1,8 @@
-# 8-bit RISC-V ALU in C
+# 8-bit ALU in C (RISC-V-style operations)
 
-An 8-bit Arithmetic Logic Unit (ALU) implemented in C with an automated Python verification test code. 
+An 8-bit Arithmetic Logic Unit (ALU) written in C, with an automated Python test.
 
-* **Project Motivation & Testing:**
-    * I wanted to understand how all computation happen at a hardware level, so I implemented an 8-bit RISC-V ALU in C. It supports standard arithmetic, bitwise logic, and logical shifting while computing hardware status flags like Zero, Negative, Carry, and Overflow. 
-    * To ensure proper testing and verification, I created a Python verification program that goes through over 1,000 randomized and edge-case tests. I focused heavily on 2's complement overflow boundaries where sign-extension errors may happen.
+I wanted to understand how computation happens at the hardware level. The operations follow RISC-V integer instructions (ADD, SUB, AND, OR, XOR, SLL, SRL), shrunk to 8 bits. RISC-V itself has no status flags; this project adds Zero, Negative, Carry and Overflow flags, as many other processor designs do, to show how each one is detected.
 
 ---
 
@@ -12,7 +10,7 @@ An 8-bit Arithmetic Logic Unit (ALU) implemented in C with an automated Python v
 
 - **Custom C Implementation:** Written entirely in C (`alu.c` and `alu.h`), supporting standard arithmetic, bitwise logic, and shift operations.
 - **Hardware Status Flags:** Computes essential processor flags (`Z` for Zero, `N` for Negative, `C` for Carry, and `V` for Overflow) on every operation.
-- **Automated Python Verification:** Includes a Python golden reference testbench (`verify_alu.py`) that cross-checks the C implementation against edge cases and randomized stress tests.
+- **Exhaustive Python Test:** `verify_alu.py` compiles `alu.c` and checks all 458,752 combinations (7 operations × 256 × 256 inputs) against an independent Python model.
 
 ---
 
@@ -30,9 +28,17 @@ An 8-bit Arithmetic Logic Unit (ALU) implemented in C with an automated Python v
 
 ---
 
-## Demo
+## Run It
 
-<img width="717" height="1017" alt="runEvidence" src="https://github.com/user-attachments/assets/4d719c40-d7d6-44db-9d75-366b7b66a67d" />
+Needs `gcc` and Python 3.
+
+```bash
+python verify_alu.py          # full test of alu.c
+gcc alu.c main.c -o alu_demo  # example operations
+./alu_demo
+```
+
+The test ends with `Total: 458,752 cases, 0 failures`.
 
 ---
 
