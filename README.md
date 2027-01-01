@@ -6,6 +6,21 @@ I wanted to understand how computation happens at the hardware level. The operat
 
 ---
 
+## About RISC-V
+
+RISC-V (pronounced "risk five") is an open, royalty-free instruction set: the list of basic commands a processor understands. It began at UC Berkeley in 2010, and anyone can build a chip that uses it.
+
+How this project compares with the standard:
+
+| | RISC-V (RV32I base) | This ALU |
+| :--- | :--- | :--- |
+| Data width | 32 bits | 8 bits |
+| Shift amount | lowest 5 bits | lowest 3 bits |
+| Status flags | none; branch instructions compare registers directly | Z, N, C, V |
+| Not included here | `SLT`, `SLTU`, `SRA` (set-less-than and arithmetic right shift) | |
+
+---
+
 ## Features
 
 - **Custom C Implementation:** Written entirely in C (`alu.c` and `alu.h`), supporting standard arithmetic, bitwise logic, and shift operations.
@@ -51,3 +66,4 @@ alu-risc-v-8bit/
 ├── main.c            # Manual test cases and console execution
 ├── verify_alu.py     # Automated Python verification testbench
 └── README.md         # Project documentation
+```
